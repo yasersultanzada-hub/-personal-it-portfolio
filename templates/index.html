@@ -5,361 +5,712 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Aliyaser Sultanzadah | IT Portfolio</title>
+    <title>Aliyaser Sultanzadah | IT & Cybersecurity</title>
 
-    <meta name="description"
-        content="Personal IT portfolio of Aliyaser Sultanzadah, aspiring SOC Analyst and cybersecurity learner.">
+    <meta name="description" content="Aliyaser Sultanzadah - IT and Cybersecurity Portfolio">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080e1c;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        header {
+            background: #0d1729;
+            border-bottom: 1px solid #203653;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+
+        .welcome {
+            color: #60a5fa;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 60px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        .hero h1 span {
+            color: #60a5fa;
+        }
+
+        .hero h2 {
+            color: #a5b4fc;
+            font-size: 23px;
+            margin-bottom: 20px;
+            min-height: 35px;
+        }
+
+        .hero p,
+        .section-text {
+            color: #aab7ca;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .btn-secondary {
+            border: 1px solid #3b82f6;
+            color: #93c5fd;
+        }
+
+        section {
+            padding: 70px 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            color: #60a5fa;
+            margin-bottom: 28px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #101d32;
+            border: 1px solid #203653;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+
+        .card i {
+            font-size: 28px;
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: white;
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .card p,
+        .card li {
+            color: #aab7ca;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .terminal {
+            background: #050b15;
+            border: 1px solid #294568;
+            border-radius: 12px;
+            padding: 22px;
+            font-family: monospace;
+            color: #86efac;
+            line-height: 2;
+            margin-top: 35px;
+            max-width: 600px;
+        }
+
+        .terminal-title {
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            margin-top: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #172c49;
+            color: #93c5fd;
+            padding: 7px 13px;
+            margin: 5px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .contact-links a {
+            color: #93c5fd;
+            font-weight: bold;
+        }
+
+        .contact-links a:hover {
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #0d1729;
+            color: #8493a8;
+            border-top: 1px solid #203653;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 65px 0;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
     <header>
-        <nav class="navbar">
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">Aliyaser.dev</a>
 
-            <div class="logo">IT Portfolio<span>.</span></div>
-
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#goals">Goals</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <a href="{{ url_for('static', filename='resume.pdf') }}" class="button button-outline" target="_blank">
-                    Download My Resume
-                </a>
-            </ul>
-
-        </nav>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#education">Education</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#goals">Goals</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
     </header>
 
+    <main>
 
-    <!-- HOME SECTION -->
-    <section id="home" class="hero">
+        <!-- HOME -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
 
-        <div class="hero-content">
+                    <div class="welcome">
+                        <i class="fas fa-terminal"></i>
+                        WELCOME TO MY IT PORTFOLIO
+                    </div>
 
-            <p class="tag">WELCOME TO MY DIGITAL WORLD</p>
+                    <h1>
+                        Hi, I'm <span>Aliyaser Sultanzadah</span>
+                    </h1>
 
-            <h1>
-                Hello, I'm
-                <span>Aliyaser Sultanzadah</span>
-            </h1>
+                    <h2 id="typing-text">
+                        IT & Cybersecurity Enthusiast
+                    </h2>
 
-            <h2>
-                I'm an <span id="typing-text"></span><span class="cursor">|</span>
-            </h2>
+                    <p>
+                        I am passionate about Information Technology,
+                        Cybersecurity, networking, and computer systems.
+                        I enjoy learning new technologies and developing
+                        practical technical skills through hands-on projects.
+                    </p>
 
-            <p class="hero-description">
-                Interested in technology, programming, and cybersecurity.
-                Exploring the world of information security, one project at a time.
-            </p>
+                    <div class="buttons">
 
-            <div class="hero-buttons">
-                <a href="#projects" class="button">Explore My Projects</a>
-                <a href="#contact" class="button button-outline">Contact Me</a>
+                        <!-- DOWNLOAD RESUME -->
+                        <a href="{{ url_for('static', filename='resume.pdf') }}" class="btn btn-primary"
+                            download="Aliyaser_Sultanzadah_Resume.pdf">
+
+                            <i class="fas fa-download"></i>
+                            Download Resume
+                        </a>
+
+                        <a href="#projects" class="btn btn-secondary">
+                            <i class="fas fa-code"></i>
+                            View My Projects
+                        </a>
+
+                    </div>
+
+                    <div class="terminal">
+                        <div class="terminal-title">
+                            <i class="fas fa-terminal"></i> My Terminal
+                        </div>
+
+                        <div>$ whoami</div>
+                        <div>Aliyaser Sultanzadah</div>
+
+                        <div>$ interests</div>
+                        <div>IT | Cybersecurity | Networking</div>
+
+                        <div>$ current_status</div>
+                        <div>Learning, Building, Improving...</div>
+                    </div>
+
+                </div>
             </div>
+        </section>
 
-        </div>
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container">
 
+                <h2 class="section-title">About Me</h2>
 
-        <!-- CYBERSECURITY TERMINAL -->
-        <div class="terminal-card">
+                <p class="section-text">
+                    I am an Information Technology student with a strong
+                    interest in computer systems, networking, and
+                    information security.
 
-            <div class="terminal-header">
+                    My goal is to build a career in IT and eventually
+                    specialize in Cybersecurity.
 
-                <div class="terminal-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    I am continuously improving my knowledge through
+                    education, self-study, and practical projects.
+
+                    I believe consistent learning and hands-on experience
+                    are essential for becoming a successful IT professional.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <div class="container">
+
+                <h2 class="section-title">Education</h2>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <i class="fas fa-graduation-cap"></i>
+
+                        <h3>Southern New Hampshire University</h3>
+
+                        <p>
+                            Bachelor of Science in Computer Science
+                            <br>
+                            Focus: Information Security
+                            <br>
+                            Online Program
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-book-open"></i>
+
+                        <h3>Metropolitan Community College</h3>
+
+                        <p>
+                            Kansas City, Missouri
+                            <br>
+                            Completed English Language Classes
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+
+                <h2 class="section-title">Technical Skills</h2>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <i class="fab fa-windows"></i>
+                        <h3>Operating Systems</h3>
+
+                        <p>
+                            Windows 10 / 11
+                            <br>
+                            Basic Linux
+                            <br>
+                            Windows Administration Fundamentals
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-network-wired"></i>
+                        <h3>Networking</h3>
+
+                        <p>
+                            Networking Fundamentals
+                            <br>
+                            TCP/IP Fundamentals
+                            <br>
+                            Basic Routers and Switches
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-tools"></i>
+                        <h3>IT Support</h3>
+
+                        <p>
+                            PC Troubleshooting
+                            <br>
+                            Hardware Installation
+                            <br>
+                            Software Installation
+                            <br>
+                            Printer and Peripheral Setup
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-code"></i>
+                        <h3>Programming & Tools</h3>
+
+                        <p>
+                            Python Fundamentals
+                            <br>
+                            Flask
+                            <br>
+                            HTML & CSS
+                            <br>
+                            PowerShell and CMD
+                            <br>
+                            Git and GitHub
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="container">
+
+                <h2 class="section-title">Projects & Practical Learning</h2>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <i class="fas fa-globe"></i>
+
+                        <h3>Personal IT Portfolio</h3>
+
+                        <p>
+                            Developed a personal portfolio website using
+                            Python, Flask, HTML, and CSS.
+
+                            Published the project using GitHub and Render.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-desktop"></i>
+
+                        <h3>Windows IT Support Practice</h3>
+
+                        <p>
+                            Practicing Windows administration, local user
+                            management, PowerShell commands, operating
+                            system installation, and basic troubleshooting.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-shield-halved"></i>
+
+                        <h3>Cybersecurity Learning</h3>
+
+                        <p>
+                            Developing foundational knowledge of
+                            information security, networking, operating
+                            systems, and security concepts.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CAREER GOALS -->
+        <section id="goals">
+            <div class="container">
+
+                <h2 class="section-title">Career Goals</h2>
+
+                <p class="section-text">
+                    My current goal is to develop strong IT support and
+                    networking skills and gain professional experience
+                    in the technology industry.
+
+                    In the future, I aim to grow into a Cybersecurity
+                    professional, with an interest in Security Operations
+                    Center (SOC) analysis and information security.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">IT Support</span>
+                    <span class="tag">Networking</span>
+                    <span class="tag">Cybersecurity</span>
+                    <span class="tag">SOC Analyst</span>
+                    <span class="tag">Information Security</span>
                 </div>
 
-                <p>security-terminal</p>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+
+                <h2 class="section-title">Contact Me</h2>
+
+                <p class="section-text">
+                    Have a question, opportunity, or just want to connect?
+                    Send me a message using the form below.
+                </p>
+
+                <!-- Success and error messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('contact') }}" method="POST" class="contact-form">
+
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number (optional)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" placeholder="What is your message about?"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Write your message here..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+
+                </form>
 
             </div>
+        </section>
 
-            <div class="terminal-body">
 
-                <p>
-                    <span class="terminal-green">aliyaser@portfolio</span>:~$ whoami
-                </p>
+        <!-- GITHUB -->
+        <a href="https://github.com/yasersultanzada-hub" target="_blank" rel="noopener noreferrer">
 
-                <p class="terminal-output">Aspiring SOC Analyst</p>
-
-                <p>
-                    <span class="terminal-green">aliyaser@portfolio</span>:~$ interests
-                </p>
-
-                <p class="terminal-output">Cybersecurity</p>
-                <p class="terminal-output">Network Security</p>
-                <p class="terminal-output">Python & Linux</p>
-
-                <p>
-                    <span class="terminal-green">aliyaser@portfolio</span>:~$ status
-                </p>
-
-                <p class="terminal-blue">
-                    Learning | Practicing | Building
-                </p>
-
-                <p class="terminal-prompt">_</p>
-
-            </div>
+            <i class="fab fa-github"></i>
+            GitHub
+        </a>
 
         </div>
 
-    </section>
-
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section reveal">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am interested in information technology,
-            computer systems, programming, and cybersecurity.
-
-            I enjoy learning new technologies and practicing
-            through personal projects.
-
-            My goal is to build strong technical skills
-            and develop a career in cybersecurity.
-        </p>
-
-    </section>
-
-
-    <!-- EDUCATION SECTION -->
-    <section id="education" class="section reveal">
-
-        <h2>Education</h2>
-
-        <div class="card">
-
-            <h3>Metropolitan Community College (MCC)</h3>
-
-            <p>English Language Program</p>
-
-            <p class="status">Completed</p>
-
         </div>
+        </section>
 
-
-        <div class="card">
-
-            <h3>Southern New Hampshire University (SNHU)</h3>
-
-            <p>Bachelor's in Computer Science</p>
-
-            <p>Concentration: Information Security</p>
-
-            <p class="status">Planned Academic Program</p>
-
-        </div>
-
-    </section>
-
-
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="section reveal">
-
-        <h2>Technical Skills</h2>
-
-        <div class="skills">
-
-            <div class="skill">Python - Learning</div>
-
-            <div class="skill">Linux - Learning</div>
-
-            <div class="skill">Windows</div>
-
-            <div class="skill">PowerShell - Learning</div>
-
-            <div class="skill">Networking Fundamentals</div>
-
-            <div class="skill">Cybersecurity Fundamentals</div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section reveal">
-
-        <h2>My Projects</h2>
-
-        <div class="card">
-
-            <h3>Personal IT Portfolio</h3>
-
-            <p>
-                A personal website built using Python,
-                Flask, HTML, and CSS to present my
-                education, interests, and learning journey.
-            </p>
-
-            <p class="status">Status: In Progress</p>
-
-        </div>
-
-    </section>
-
-
-    <!-- CAREER GOALS SECTION -->
-    <section id="goals" class="section reveal">
-
-        <h2>Career Goals</h2>
-
-        <h3>Aspiring SOC Analyst</h3>
-
-        <p>
-            My goal is to become a Security Operations
-            Center (SOC) Analyst.
-
-            I am interested in security monitoring,
-            threat detection, log analysis, and
-            incident response.
-
-            I am working to improve my knowledge
-            of networking, Linux, and cybersecurity.
-        </p>
-
-    </section>
-
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section reveal">
-
-        <h2>Contact Me</h2>
-
-        <p>
-            Have a question or opportunity?
-            Feel free to contact me.
-        </p>
-
-        <form action="/contact" method="POST" class="contact-form">
-
-            <input type="text" name="name" placeholder="Your Name" required>
-
-            <input type="email" name="email" placeholder="Your Email" required>
-
-            <input type="tel" name="phone" placeholder="Phone Number (Optional)">
-
-            <textarea name="message" placeholder="Write your message..." rows="6" required></textarea>
-
-            <button type="submit">Send Message</button>
-
-        </form>
-
-    </section>
-
+    </main>
 
     <!-- FOOTER -->
     <footer>
-
-        <p>Personal IT Portfolio | 2025</p>
-
-        <p>Learning Today, Building Tomorrow.</p>
-
+        <p>
+            &copy; 2026 Aliyaser Sultanzadah.
+            Built with Python, Flask, HTML & CSS.
+        </p>
     </footer>
 
-
-    <!-- JAVASCRIPT -->
+    <!-- TYPING ANIMATION -->
     <script>
+        const words = [
+            "IT & Cybersecurity Enthusiast",
+            "Future SOC Analyst",
+            "Networking Learner",
+            "Technology Enthusiast"
+        ];
 
-        // Typing Animation
+        let wordIndex = 0;
+        let letterIndex = 0;
+        let deleting = false;
 
         const typingElement = document.getElementById("typing-text");
 
-        const titles = [
-            "Aspiring SOC Analyst",
-            "IT Enthusiast",
-            "Cybersecurity Learner"
-        ];
-
-        let titleIndex = 0;
-        let charIndex = 0;
-        let deleting = false;
-
         function typeEffect() {
+            const currentWord = words[wordIndex];
 
-            const currentTitle = titles[titleIndex];
-
-            typingElement.textContent =
-                currentTitle.substring(0, charIndex);
-
-            if (!deleting) {
-
-                charIndex++;
-
-                if (charIndex > currentTitle.length) {
-
-                    deleting = true;
-
-                    setTimeout(typeEffect, 1300);
-                    return;
-
-                }
-
+            if (deleting) {
+                letterIndex--;
             } else {
-
-                charIndex--;
-
-                if (charIndex < 0) {
-
-                    deleting = false;
-
-                    titleIndex =
-                        (titleIndex + 1) % titles.length;
-
-                    charIndex = 0;
-
-                }
-
+                letterIndex++;
             }
 
-            setTimeout(typeEffect, deleting ? 45 : 90);
+            typingElement.textContent =
+                currentWord.substring(0, letterIndex);
 
+            let speed = deleting ? 45 : 90;
+
+            if (!deleting && letterIndex === currentWord.length) {
+                deleting = true;
+                speed = 1300;
+            } else if (deleting && letterIndex === 0) {
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
         }
 
         typeEffect();
-
-
-        // Scroll Reveal Animation
-
-        const revealElements =
-            document.querySelectorAll(".reveal");
-
-        const observer = new IntersectionObserver((entries) => {
-
-            entries.forEach((entry) => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("active");
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        }, {
-            threshold: 0.15
-        });
-
-        revealElements.forEach((element) => {
-
-            observer.observe(element);
-
-        });
-
     </script>
 
 </body>
